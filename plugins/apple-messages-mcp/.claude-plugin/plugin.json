@@ -1,0 +1,12 @@
+{
+  "name": "apple-messages-mcp",
+  "version": "1.0.0",
+  "description": "Read, search, and send messages through Apple Messages on macOS.",
+  "author": {
+    "name": "Tony Ko and Carter Lasalle",
+    "url": "https://github.com/htkoca/apple-messages-mcp"
+  },
+  "homepage": "https://github.com/htkoca/apple-messages-mcp",
+  "repository": "https://github.com/htkoca/apple-messages-mcp",
+  "license": "MIT"
+}
