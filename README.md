@@ -1,12 +1,11 @@
 <div align="center">
 
-# Mac Messages MCP
+# Apple Messages MCP
 
 **Read, search, and send macOS Messages from any local MCP client.**
 
 [![PyPI](https://img.shields.io/pypi/v/mac-messages-mcp?logo=pypi&logoColor=white)](https://pypi.org/project/mac-messages-mcp/)
 [![Python](https://img.shields.io/pypi/pyversions/mac-messages-mcp?logo=python&logoColor=white)](https://pypi.org/project/mac-messages-mcp/)
-[![CI](https://github.com/carterlasalle/mac_messages_mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/carterlasalle/mac_messages_mcp/actions/workflows/ci.yml)
 [![Downloads](https://static.pepy.tech/badge/mac-messages-mcp)](https://pepy.tech/project/mac-messages-mcp)
 [![macOS](https://img.shields.io/badge/macOS-only-000000?logo=apple&logoColor=white)](#quick-start)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -15,8 +14,12 @@
 
 </div>
 
-Use Claude, Codex, Cursor, VS Code, or any local MCP client to search, read, and
-send messages through the macOS Messages app.
+Use Claude Code, Codex, or Grok Build to search, read, and send messages through
+the macOS Messages app. The server also works with other local MCP clients.
+
+[Tony Ko](https://github.com/htkoca) leads this fork.
+[Carter Lasalle](https://github.com/carterlasalle) created the
+[original Mac Messages MCP server](https://github.com/carterlasalle/mac_messages_mcp).
 
 Mac Messages MCP runs locally on your Mac. It opens the Messages and Contacts
 databases read-only, returns only the data a client asks for, and uses
@@ -87,8 +90,8 @@ app that will launch the MCP server:
 
 - Claude Desktop, Cursor, VS Code, or the ChatGPT desktop app when configured in
   that app
-- Terminal, iTerm2, Ghostty, or another terminal when using Claude Code or Codex
-  CLI from that terminal
+- Terminal, iTerm2, Ghostty, or another terminal when launching Claude Code,
+  Codex CLI, or Grok Build from that terminal
 
 Quit and reopen the app after changing Full Disk Access. On the first contact
 lookup or send, macOS may separately ask for access to Contacts or permission to
@@ -99,13 +102,43 @@ normal message.
 
 ### 3. Add the server to your MCP client
 
-The server command is the same everywhere:
+#### Install from the GitHub marketplace
 
-```text
-uvx mac-messages-mcp
+Run the commands for your client. On first launch, `uvx` uses Git to fetch the
+server from `htkoca/apple-messages-mcp` and installs it in an isolated environment.
+Start a new session after installing.
+
+**Claude Code**
+
+```sh
+claude plugin marketplace add https://github.com/htkoca/apple-messages-mcp.git
+claude plugin install apple-messages-mcp@htkoca-apple-messages
 ```
 
-Choose your client below.
+**Codex**
+
+```sh
+codex plugin marketplace add https://github.com/htkoca/apple-messages-mcp.git
+codex plugin add apple-messages-mcp@htkoca-apple-messages
+```
+
+**Grok Build**
+
+```sh
+grok plugin marketplace add https://github.com/htkoca/apple-messages-mcp.git
+grok plugin install apple-messages-mcp --trust
+```
+
+#### Register the MCP server directly
+
+To use the fork with any local stdio client, run:
+
+```sh
+uvx --from git+https://github.com/htkoca/apple-messages-mcp.git mac-messages-mcp
+```
+
+The manual examples below use the upstream server from PyPI. Use the same
+`--from` arguments above if you want them to run the fork.
 
 #### Claude Desktop
 
@@ -624,8 +657,8 @@ fails, so the output is safe to branch on in scripts.
 ## Development
 
 ```bash
-git clone https://github.com/carterlasalle/mac_messages_mcp.git
-cd mac_messages_mcp
+git clone https://github.com/htkoca/apple-messages-mcp.git
+cd apple-messages-mcp
 
 uv sync --frozen --extra dev
 uv run pytest

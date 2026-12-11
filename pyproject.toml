@@ -11,6 +11,7 @@ readme = {file = "README.md", content-type = "text/markdown"}
 license = "MIT"
 requires-python = ">=3.10"
 authors = [
+    {name = "Tony Ko"},
     {name = "Carter Lasalle", email = "carterlasalle@gmail.com"}
 ]
 keywords = ["macos", "messages", "imessage", "mcp"]
@@ -35,11 +36,11 @@ dependencies = [
 ]
 
 [project.urls]
-"Homepage" = "https://github.com/carterlasalle/mac_messages_mcp"
-"Bug Tracker" = "https://github.com/carterlasalle/mac_messages_mcp/issues"
-"Source" = "https://github.com/carterlasalle/mac_messages_mcp"
-"Changelog" = "https://github.com/carterlasalle/mac_messages_mcp/blob/main/CHANGELOG.md"
-"Releases" = "https://github.com/carterlasalle/mac_messages_mcp/releases"
+"Homepage" = "https://github.com/htkoca/apple-messages-mcp"
+"Bug Tracker" = "https://github.com/htkoca/apple-messages-mcp/issues"
+"Source" = "https://github.com/htkoca/apple-messages-mcp"
+"Changelog" = "https://github.com/htkoca/apple-messages-mcp/blob/main/CHANGELOG.md"
+"Releases" = "https://github.com/htkoca/apple-messages-mcp/releases"
 
 [project.optional-dependencies]
 dev = [

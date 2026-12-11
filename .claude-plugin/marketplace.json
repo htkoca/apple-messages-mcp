@@ -1,0 +1,17 @@
+{
+  "name": "htkoca-apple-messages",
+  "description": "GitHub marketplace for Apple Messages MCP.",
+  "owner": {
+    "name": "Tony Ko",
+    "url": "https://github.com/htkoca"
+  },
+  "plugins": [
+    {
+      "name": "apple-messages-mcp",
+      "source": "./plugins/apple-messages-mcp",
+      "description": "Read, search, and send messages through Apple Messages on macOS.",
+      "homepage": "https://github.com/htkoca/apple-messages-mcp",
+      "repository": "https://github.com/htkoca/apple-messages-mcp"
+    }
+  ]
+}

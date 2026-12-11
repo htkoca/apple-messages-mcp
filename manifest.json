@@ -6,15 +6,15 @@
   "description": "Query, search, and send macOS Messages through a local MCP server.",
   "long_description": "Mac Messages MCP 1.0 runs locally on macOS and provides Claude Desktop with stable tools for reading recent Messages, fuzzy-searching conversations, resolving contacts, sending iMessage/SMS messages, listing chats, checking permissions, and finding or fetching message attachments. It requires Full Disk Access for Claude Desktop or the terminal used to run it.",
   "author": {
-    "name": "Carter Lasalle",
-    "email": "carterlasalle@gmail.com"
+    "name": "Tony Ko and Carter Lasalle",
+    "url": "https://github.com/htkoca/apple-messages-mcp"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/carterlasalle/mac_messages_mcp.git"
+    "url": "https://github.com/htkoca/apple-messages-mcp.git"
   },
-  "homepage": "https://github.com/carterlasalle/mac_messages_mcp",
-  "support": "https://github.com/carterlasalle/mac_messages_mcp/issues",
+  "homepage": "https://github.com/htkoca/apple-messages-mcp",
+  "support": "https://github.com/htkoca/apple-messages-mcp/issues",
   "license": "MIT",
   "keywords": [
     "macos",

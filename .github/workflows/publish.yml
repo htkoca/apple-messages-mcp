@@ -19,6 +19,7 @@ concurrency:
 
 jobs:
   prepare:
+    if: github.repository == 'carterlasalle/mac_messages_mcp'
     runs-on: macos-latest
     timeout-minutes: 35
     permissions:
