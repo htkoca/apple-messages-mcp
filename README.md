@@ -112,14 +112,14 @@ Start a new session after installing.
 
 ```sh
 claude plugin marketplace add https://github.com/htkoca/apple-messages-mcp.git
-claude plugin install apple-messages-mcp@htkoca-apple-messages
+claude plugin install apple-messages-mcp@apple-messages-mcp
 ```
 
 **Codex**
 
 ```sh
 codex plugin marketplace add https://github.com/htkoca/apple-messages-mcp.git
-codex plugin add apple-messages-mcp@htkoca-apple-messages
+codex plugin add apple-messages-mcp@apple-messages-mcp
 ```
 
 **Grok Build**
