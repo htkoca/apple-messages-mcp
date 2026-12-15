@@ -12,6 +12,11 @@
 - Keep Messages, Contacts, and attachment content inside the existing untrusted output boundary. Require the user's approval before sending, scheduling a send, or writing to Contacts.
 - Use temporary SQLite fixtures and mock AppleScript in tests. Keep real messages, contacts, attachments, and credentials out of Git.
 
+## Versioning
+
+- Keep `plugins/apple-messages-mcp/plugin.json` and `plugins/apple-messages-mcp/.claude-plugin/plugin.json` on the same plugin version.
+- For Python and MCPB releases, use `uv run python scripts/bump_version.py` with `patch`, `minor`, or `major` to keep `pyproject.toml`, `uv.lock`, and `manifest.json` in sync. Update `CHANGELOG.md` and follow [VERSIONING.md](VERSIONING.md) for release checks and publishing.
+
 ## Verify changes
 
 - Run `uv sync --frozen --extra dev` and `uv run --frozen --extra dev pytest`. See the [contribution guide](CONTRIBUTING.md) for formatting, typing, and build checks.
@@ -19,6 +24,5 @@
 
 ## Changes
 
-- Keep the portable and Claude plugin versions aligned. Pin the portable MCP launcher to a published server commit. Keep Hermes approval gating on `mac-messages`.
-- Follow [VERSIONING.md](VERSIONING.md) for server and MCPB releases.
+- Pin the portable MCP launcher to a published server commit. Keep Hermes approval gating on `mac-messages`.
 - Leave changes uncommitted unless the owner requests a commit. Pushes, releases, and marketplace submissions require the owner's instruction.
