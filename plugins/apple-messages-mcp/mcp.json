@@ -6,7 +6,7 @@
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/htkoca/apple-messages-mcp.git",
+        "git+https://github.com/htkoca/apple-messages-mcp.git@682fe5826b638431ecceec12357fca42d28d4f5a",
         "mac-messages-mcp"
       ]
     }

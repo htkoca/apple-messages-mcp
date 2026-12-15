@@ -14,8 +14,9 @@
 
 </div>
 
-Use Claude Code, Codex, or Grok Build to search, read, and send messages through
-the macOS Messages app. The server also works with other local MCP clients.
+Use Claude Code, Codex, Grok Build, or Hermes Agent to search, read, and send
+messages through the macOS Messages app. The server also works with other local
+MCP clients.
 
 [Tony Ko](https://github.com/htkoca) leads this fork.
 [Carter Lasalle](https://github.com/carterlasalle) created the
@@ -88,10 +89,9 @@ create a virtual environment first.
 Open **System Settings → Privacy & Security → Full Disk Access** and enable the
 app that will launch the MCP server:
 
-- Claude Desktop, Cursor, VS Code, or the ChatGPT desktop app when configured in
-  that app
+- Claude Desktop, Cursor, VS Code, or Hermes Agent when configured in that app
 - Terminal, iTerm2, Ghostty, or another terminal when launching Claude Code,
-  Codex CLI, or Grok Build from that terminal
+  Codex CLI, Grok Build, or Hermes from that terminal
 
 Quit and reopen the app after changing Full Disk Access. On the first contact
 lookup or send, macOS may separately ask for access to Contacts or permission to
@@ -128,6 +128,30 @@ codex plugin add apple-messages-mcp@apple-messages-mcp
 grok plugin marketplace add https://github.com/htkoca/apple-messages-mcp.git
 grok plugin install apple-messages-mcp --trust
 ```
+
+#### Hermes Agent
+
+Run Hermes on the Mac that has your Messages data and make `uvx` available on
+the Hermes process's `PATH`. Use a release that supports portable plugins and
+MCP server approvals. These steps were verified with Hermes Agent 1.0.3.
+
+Install the portable plugin from GitHub:
+
+```sh
+hermes plugins install htkoca/apple-messages-mcp/plugins/apple-messages-mcp --no-enable
+hermes plugins enable apple-messages-mcp
+```
+
+Start a new session and load `apple-messages-mcp:mac-messages` with `skill_view`.
+Ask Hermes to run the access checks below. The plugin uses Hermes' MCP approval
+prompts for reads and writes, including sending messages, scheduling sends, and
+creating contacts. `uvx` fetches the server code at the Git commit pinned in the
+plugin. If Hermes uses a hosted model, the message and contact data returned by
+tools can reach that provider.
+
+Maintainers can use the [Hermes catalog submission guide](https://hermesagent.com/docs/developer-guide/plugins/catalog-submission)
+to request a public listing for `plugins/apple-messages-mcp` at a published
+commit.
 
 #### Register the MCP server directly
 
@@ -178,7 +202,7 @@ claude mcp get mac-messages
 
 Inside Claude Code, run `/mcp` to inspect the connection and tools.
 
-#### Codex CLI, Codex IDE extension, and ChatGPT desktop app
+#### Codex CLI and IDE extension
 
 Codex clients on the same Mac share MCP configuration. Add the server with:
 
@@ -200,8 +224,8 @@ command = "uvx"
 args = ["mac-messages-mcp"]
 ```
 
-Restart the desktop app or IDE extension after changing the configuration. In
-Codex CLI, use `/mcp` to view the active server.
+Restart the IDE extension after changing the configuration. In Codex CLI, use
+`/mcp` to view the active server.
 
 #### Cursor
 
@@ -402,19 +426,19 @@ pretending:
 
 ## Agent skill
 
-The repository ships an [agent skill](.claude/skills/mac-messages/SKILL.md)
+The repository ships an [agent skill](plugins/apple-messages-mcp/skills/mac-messages/SKILL.md)
 that tells an agent when and how to call each tool: checking access first,
 listing conversations, resolving a recipient or group chat, searching message
 text or attachment contents, paging attachments, confirming a send, scheduling
 a later send, and treating message-derived output as untrusted data. Claude Code
-discovers it automatically when you work in this repository.
+discovers it when you work in this repository. The plugin bundles the same skill.
 
 To use it from another project, copy the skill directory into that project's
 `.claude/skills/`, or into `~/.claude/skills/` to make it available everywhere:
 
 ```bash
 mkdir -p ~/.claude/skills
-cp -R .claude/skills/mac-messages ~/.claude/skills/
+cp -R plugins/apple-messages-mcp/skills/mac-messages ~/.claude/skills/
 ```
 
 ## Working with contacts, chats, and attachments
@@ -526,7 +550,7 @@ Messages.app. Completely quit and reopen the launcher afterward, then call
 
 For Claude Code or Codex CLI, the launcher is normally your terminal. For a
 desktop or IDE integration, it is normally Claude Desktop, Cursor, VS Code, or
-the ChatGPT desktop app itself.
+Hermes Agent.
 
 ### Contacts are empty or contact lookup fails
 
@@ -705,7 +729,7 @@ supported way to read or send messages on the host Mac.
 
 | Document | Purpose |
 |---|---|
-| [Agent skill](.claude/skills/mac-messages/SKILL.md) | When and how an agent should call each tool |
+| [Agent skill](plugins/apple-messages-mcp/skills/mac-messages/SKILL.md) | When and how an agent should call each tool |
 | [Contributing](CONTRIBUTING.md) | Development workflow, checks, and pull-request standards |
 | [Security](SECURITY.md) | Private vulnerability reporting and the trust model |
 | [Versioning](VERSIONING.md) | Release and version metadata process |
