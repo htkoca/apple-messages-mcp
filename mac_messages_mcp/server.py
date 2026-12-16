@@ -47,7 +47,7 @@ logger = logging.getLogger("mac_messages_mcp")
 
 # Initialize the MCP server
 mcp = FastMCP(
-    "MessageBridge",
+    "apple-messages",
     instructions=(
         "A bridge for interacting with the macOS Messages app. "
         + UNTRUSTED_OUTPUT_POLICY
