@@ -43,6 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `draft_reply`.
 
 ### Changed
+- Set the Claude plugin and Desktop extension display name to Apple Messages MCP.
 - The MCP server ID and bundled skill ID are now `apple-messages`.
 - Attachment paths are validated and resolved before any part of a message is
   sent, so a bad path cannot leave a partial send behind.

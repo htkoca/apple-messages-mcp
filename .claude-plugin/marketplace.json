@@ -8,8 +8,13 @@
   "plugins": [
     {
       "name": "apple-messages-mcp",
+      "displayName": "Apple Messages MCP",
       "source": "./plugins/apple-messages-mcp",
       "description": "Read, search, and send messages through Apple Messages on macOS.",
+      "author": {
+        "name": "Tony Ko and Carter Lasalle",
+        "url": "https://github.com/htkoca/apple-messages-mcp"
+      },
       "homepage": "https://github.com/htkoca/apple-messages-mcp",
       "repository": "https://github.com/htkoca/apple-messages-mcp"
     }

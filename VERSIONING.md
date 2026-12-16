@@ -1,6 +1,6 @@
 # Versioning and releases
 
-Mac Messages MCP follows semantic versioning (`MAJOR.MINOR.PATCH`). The package,
+Apple Messages MCP follows semantic versioning (`MAJOR.MINOR.PATCH`). The package,
 lockfile, Claude Desktop extension manifest, Git tag, PyPI release, and GitHub
 release must all agree on the same version.
 

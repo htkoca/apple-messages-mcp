@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "apple-messages-mcp",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Read, search, and send messages through Apple Messages on macOS.",
   "author": {
     "name": "Tony Ko and Carter Lasalle",

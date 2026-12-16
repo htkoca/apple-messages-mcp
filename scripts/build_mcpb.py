@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2023 Carter Lasalle
-"""Build script for the Mac Messages MCP Claude Desktop extension (.mcpb).
+"""Build script for the Apple Messages MCP Claude Desktop extension (.mcpb).
 
 Vendors a `uv` binary into the bundle so the packaged extension runs on
 machines that don't have `uv` installed, then runs `mcpb pack`.

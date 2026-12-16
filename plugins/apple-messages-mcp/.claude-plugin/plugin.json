@@ -1,6 +1,7 @@
 {
   "name": "apple-messages-mcp",
-  "version": "1.0.2",
+  "displayName": "Apple Messages MCP",
+  "version": "1.0.3",
   "description": "Read, search, and send messages through Apple Messages on macOS.",
   "author": {
     "name": "Tony Ko and Carter Lasalle",
