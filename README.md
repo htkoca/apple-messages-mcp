@@ -22,7 +22,7 @@ MCP clients.
 [Carter Lasalle](https://github.com/carterlasalle) created the
 [original Mac Messages MCP server](https://github.com/carterlasalle/mac_messages_mcp).
 
-Mac Messages MCP runs locally on your Mac. It opens the Messages and Contacts
+Apple Messages MCP runs locally on your Mac. It opens the Messages and Contacts
 databases read-only, returns only the data a client asks for, and uses
 Messages.app automation only when the client explicitly calls the send tool.
 
@@ -52,7 +52,7 @@ untrusted data on the way back to the model.
 
 ## Capabilities
 
-| Area | What Mac Messages MCP provides |
+| Area | What Apple Messages MCP provides |
 |---|---|
 | Reading | Recent messages across all conversations or filtered by contact, group chat, date range, or unread state; paging with `limit`/`offset` and forward-cursor reads |
 | Conversations | Every conversation (1:1, business, and group) with kind, message and unread counts, last activity, and a blocking wait for new messages |
@@ -81,7 +81,7 @@ uvx --version
 ```
 
 Python 3.10 or newer is required. `uvx` can provision a compatible Python and
-installs Mac Messages MCP in an isolated environment, so you do not need to
+installs Apple Messages MCP in an isolated environment, so you do not need to
 create a virtual environment first.
 
 ### 2. Grant macOS permissions
@@ -142,7 +142,7 @@ hermes plugins install htkoca/apple-messages-mcp/plugins/apple-messages-mcp --no
 hermes plugins enable apple-messages-mcp
 ```
 
-Start a new session and load `apple-messages-mcp:mac-messages` with `skill_view`.
+Start a new session and load `apple-messages-mcp:apple-messages` with `skill_view`.
 Ask Hermes to run the access checks below. The plugin uses Hermes' MCP approval
 prompts for reads and writes, including sending messages, scheduling sends, and
 creating contacts. `uvx` fetches the server code at the Git commit pinned in the
@@ -171,7 +171,7 @@ Open **Claude → Settings → Developer → Edit Config**, then add:
 ```json
 {
   "mcpServers": {
-    "mac-messages": {
+    "apple-messages": {
       "command": "uvx",
       "args": ["mac-messages-mcp"]
     }
@@ -191,13 +191,13 @@ want to package this repository as one.
 Add it once at user scope so it is available in every project:
 
 ```bash
-claude mcp add --transport stdio --scope user mac-messages -- uvx mac-messages-mcp
+claude mcp add --transport stdio --scope user apple-messages -- uvx mac-messages-mcp
 ```
 
 Verify it:
 
 ```bash
-claude mcp get mac-messages
+claude mcp get apple-messages
 ```
 
 Inside Claude Code, run `/mcp` to inspect the connection and tools.
@@ -207,7 +207,7 @@ Inside Claude Code, run `/mcp` to inspect the connection and tools.
 Codex clients on the same Mac share MCP configuration. Add the server with:
 
 ```bash
-codex mcp add mac-messages -- uvx mac-messages-mcp
+codex mcp add apple-messages -- uvx mac-messages-mcp
 ```
 
 Then verify it:
@@ -219,7 +219,7 @@ codex mcp list
 You can also add it directly to `~/.codex/config.toml`:
 
 ```toml
-[mcp_servers.mac-messages]
+[mcp_servers.apple-messages]
 command = "uvx"
 args = ["mac-messages-mcp"]
 ```
@@ -229,14 +229,14 @@ Restart the IDE extension after changing the configuration. In Codex CLI, use
 
 #### Cursor
 
-[![Install MCP Server](https://cursor.com/deeplink/mcp-install-light.svg)](https://cursor.com/install-mcp?name=mac-messages-mcp&config=eyJjb21tYW5kIjoidXZ4IG1hYy1tZXNzYWdlcy1tY3AifQ%3D%3D)
+[![Install MCP Server](https://cursor.com/deeplink/mcp-install-light.svg)](https://cursor.com/install-mcp?name=apple-messages&config=eyJjb21tYW5kIjoidXZ4IG1hYy1tZXNzYWdlcy1tY3AifQ%3D%3D)
 
 Or open **Cursor Settings → Tools & MCP → New MCP Server** and use:
 
 ```json
 {
   "mcpServers": {
-    "mac-messages": {
+    "apple-messages": {
       "command": "uvx",
       "args": ["mac-messages-mcp"]
     }
@@ -255,7 +255,7 @@ and install it globally.
 Or add it from a terminal:
 
 ```bash
-code --add-mcp '{"name":"mac-messages","command":"uvx","args":["mac-messages-mcp"]}'
+code --add-mcp '{"name":"apple-messages","command":"uvx","args":["mac-messages-mcp"]}'
 ```
 
 The equivalent user or workspace `mcp.json` entry is:
@@ -263,7 +263,7 @@ The equivalent user or workspace `mcp.json` entry is:
 ```json
 {
   "servers": {
-    "mac-messages": {
+    "apple-messages": {
       "type": "stdio",
       "command": "uvx",
       "args": ["mac-messages-mcp"]
@@ -331,7 +331,7 @@ SIM on a Mac set to `en_US`, say:
 ```json
 {
   "mcpServers": {
-    "mac-messages": {
+    "apple-messages": {
       "command": "uvx",
       "args": ["mac-messages-mcp"],
       "env": { "MAC_MESSAGES_REGION": "FR" }
@@ -345,7 +345,7 @@ For Claude Code:
 ```bash
 claude mcp add --transport stdio --scope user \
   --env MAC_MESSAGES_REGION=FR \
-  mac-messages -- uvx mac-messages-mcp
+  apple-messages -- uvx mac-messages-mcp
 ```
 
 The region is resolved once at startup, so restart the server after changing
@@ -426,7 +426,7 @@ pretending:
 
 ## Agent skill
 
-The repository ships an [agent skill](plugins/apple-messages-mcp/skills/mac-messages/SKILL.md)
+The repository ships the [Apple Messages skill](plugins/apple-messages-mcp/skills/apple-messages/SKILL.md)
 that tells an agent when and how to call each tool: checking access first,
 listing conversations, resolving a recipient or group chat, searching message
 text or attachment contents, paging attachments, confirming a send, scheduling
@@ -438,7 +438,7 @@ To use it from another project, copy the skill directory into that project's
 
 ```bash
 mkdir -p ~/.claude/skills
-cp -R plugins/apple-messages-mcp/skills/mac-messages ~/.claude/skills/
+cp -R plugins/apple-messages-mcp/skills/apple-messages ~/.claude/skills/
 ```
 
 ## Working with contacts, chats, and attachments
@@ -481,7 +481,7 @@ payloads, and `.pluginPayloadAttachment` containers are filtered out.
 
 ## Architecture
 
-Mac Messages MCP is a small Python package with one job per module:
+Apple Messages MCP is a small Python package with one job per module:
 
 ```text
 mac_messages_mcp/
@@ -617,7 +617,7 @@ print(recent)
 
 result = send_message(
     recipient="+14155551234",
-    message="Hello from Mac Messages MCP!",
+    message="Hello from Apple Messages MCP!",
 )
 print(result)
 ```
@@ -729,7 +729,7 @@ supported way to read or send messages on the host Mac.
 
 | Document | Purpose |
 |---|---|
-| [Agent skill](plugins/apple-messages-mcp/skills/mac-messages/SKILL.md) | When and how an agent should call each tool |
+| [Agent skill](plugins/apple-messages-mcp/skills/apple-messages/SKILL.md) | When and how an agent should call each tool |
 | [Contributing](CONTRIBUTING.md) | Development workflow, checks, and pull-request standards |
 | [Security](SECURITY.md) | Private vulnerability reporting and the trust model |
 | [Versioning](VERSIONING.md) | Release and version metadata process |

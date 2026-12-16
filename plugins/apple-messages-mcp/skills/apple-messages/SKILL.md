@@ -1,11 +1,11 @@
 ---
-name: mac-messages
-description: Read, search, list, and send the user's macOS Messages through the mac-messages MCP server. Use when a task needs recent texts, messages matching a phrase, a conversation or group chat list, a send-ready phone number or email for a contact, a message attachment or its contents, iMessage reachability, a new Contacts entry, a message scheduled for later, or an outgoing iMessage/SMS/RCS message.
+name: apple-messages
+description: Read, search, list, and send the user's macOS Messages through the apple-messages MCP server. Use when a task needs recent texts, messages matching a phrase, a conversation or group chat list, a send-ready phone number or email for a contact, a message attachment or its contents, iMessage reachability, a new Contacts entry, a message scheduled for later, or an outgoing iMessage/SMS/RCS message.
 ---
 
-# Mac Messages MCP
+# Apple Messages
 
-Call the `mac-messages` MCP server to read and search the local Messages
+Call the `apple-messages` MCP server to read and search the local Messages
 database, list conversations, resolve Contacts entries, fetch or search
 attachments, create a contact, schedule a message, and send one outgoing
 message through Messages.app.

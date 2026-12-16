@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "mac-messages": {
+    "apple-messages": {
       "type": "stdio",
       "command": "uvx",
       "args": [

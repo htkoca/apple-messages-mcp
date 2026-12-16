@@ -24,5 +24,5 @@
 
 ## Changes
 
-- Pin the portable MCP launcher to a published server commit. Keep Hermes approval gating on `mac-messages`.
+- Pin the portable MCP launcher to a published server commit. Keep Hermes approval gating on `apple-messages`.
 - Leave changes uncommitted unless the owner requests a commit. Pushes, releases, and marketplace submissions require the owner's instruction.

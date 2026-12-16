@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Added an agent skill (`.claude/skills/mac-messages/SKILL.md`) that documents when and how to call each MCP tool, plus a README section on installing it for another project or agent.
+- Added an agent skill (`.claude/skills/apple-messages/SKILL.md`) that documents when and how to call each MCP tool, plus a README section on installing it for another project or agent.
 - Added `mac-messages-cli`, a terminal interface for the local Messages and Contacts databases: `recent`, `search`, `contact`, `contacts`, `chats`, `attachments`, `attachment`, `send`, and `check`. It reads and writes the same data as the MCP server under the same macOS permissions. `send` prompts for confirmation and refuses to send from a non-terminal stdin unless `--yes` is passed.
 - Attachment metadata can be read without loading inline image bytes (`_describe_attachment`), which the CLI uses to print an attachment's path and optionally copy the file.
 
@@ -43,6 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `draft_reply`.
 
 ### Changed
+- The MCP server ID and bundled skill ID are now `apple-messages`.
 - Attachment paths are validated and resolved before any part of a message is
   sent, so a bad path cannot leave a partial send behind.
 - Messages.app automation exposes no API for sending tapbacks, message effects,

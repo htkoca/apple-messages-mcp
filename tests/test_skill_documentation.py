@@ -10,7 +10,7 @@ SKILL_PATH = (
     Path(__file__).resolve().parents[1]
     / ".claude"
     / "skills"
-    / "mac-messages"
+    / "apple-messages"
     / "SKILL.md"
 )
 
@@ -34,7 +34,7 @@ def test_skill_frontmatter_declares_name_and_description():
     match = _FRONTMATTER.match(_skill_text())
     assert match, "SKILL.md must open with a YAML frontmatter block"
     frontmatter = match.group(1)
-    assert re.search(r"^name:\s*\S", frontmatter, re.MULTILINE)
+    assert re.search(r"^name: apple-messages$", frontmatter, re.MULTILINE)
     assert re.search(r"^description:\s*\S", frontmatter, re.MULTILINE)
 
 

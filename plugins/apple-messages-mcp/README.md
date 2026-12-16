@@ -9,7 +9,7 @@ hermes plugins install htkoca/apple-messages-mcp/plugins/apple-messages-mcp --no
 hermes plugins enable apple-messages-mcp
 ```
 
-Run Hermes on the Mac that owns the data, with `uvx` on its `PATH`. Grant Full Disk Access to Hermes or the terminal that launched it. macOS can also ask for Contacts and automation access. In a new session, load `apple-messages-mcp:mac-messages`.
+Run Hermes on the Mac that owns the data, with `uvx` on its `PATH`. Grant Full Disk Access to Hermes or the terminal that launched it. macOS can also ask for Contacts and automation access. In a new session, load `apple-messages-mcp:apple-messages`.
 
 The plugin runs the MCP server through `uvx` at a pinned GitHub commit. It reads local Messages and Contacts data and can send through Messages.app or create a contact. Hermes asks for approval before each call. Results can reach the configured model provider.
 

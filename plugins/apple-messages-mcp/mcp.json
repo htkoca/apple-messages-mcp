@@ -1,12 +1,12 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
-    "mac-messages": {
+    "apple-messages": {
       "type": "stdio",
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/htkoca/apple-messages-mcp.git@682fe5826b638431ecceec12357fca42d28d4f5a",
+        "git+https://github.com/htkoca/apple-messages-mcp.git@d7b7e7e4b78721b58325b159a1dfd451909e65c0",
         "mac-messages-mcp"
       ]
     }
